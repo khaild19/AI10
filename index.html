@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10AI - منصة إدارة واكتشاف المنتجات الذكية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <!-- Hero Header -->
+    <header class="hero-header">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-logo">
+                <h1>10AI</h1>
+                <p>منصة إدارة واكتشاف المنتجات الذكية</p>
+            </div>
+        </div>
+        
+        <!-- Floating Navigation -->
+        <nav class="floating-nav">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <span class="brand-text">10AI</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link" data-section="add-product">إضافة منتج</a></li>
+                    <li><a href="#" class="nav-link" data-section="products-list">المنتجات</a></li>
+                    <li><a href="#" class="nav-link" data-section="seasonal-products">المواسم</a></li>
+                </ul>
+                <div class="user-info" id="user-info" style="display: none;">
+                    <span class="username" id="username"></span>
+                    <button class="logout-btn" id="logout-btn">تسجيل الخروج</button>
+                </div>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="hero-section" class="hero-section">
+            <div class="hero-text">
+                <h2>اكتشف المنتجات الذكية</h2>
+                <p>منصة متطورة لإدارة واكتشاف المنتجات بذكاء اصطناعي</p>
+                <button class="cta-button" onclick="showSection('add-product')">ابدأ الآن</button>
+            </div>
+        </section>
+        
+        <!-- Add Product Section -->
+        <div id="add-product" class="content-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>إضافة منتج جديد</h2>
+                    <p>أدخل رابط المنتج وسنقوم بجلب المعلومات تلقائياً باستخدام الذكاء الاصطناعي</p>
+                </div>
+                
+                <div class="form-container">
+                    <div class="input-section">
+                        <label for="product-url" class="modern-label">رابط المنتج</label>
+                        <div class="modern-input-group">
+                            <input type="url" id="product-url" class="modern-input" placeholder="https://example.com/product" required>
+                            <button id="fetch-product" class="modern-btn primary">
+                                <i class="fas fa-magic"></i>
+                                جلب المعلومات
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="product-preview" class="product-preview-modern" style="display: none;">
+                        <div class="preview-card">
+                            <div class="preview-images-container">
+                                <div class="images-gallery">
+                                    <img id="preview-img-1" src="" alt="صورة المنتج 1" class="preview-image active">
+                                    <img id="preview-img-2" src="" alt="صورة المنتج 2" class="preview-image">
+                                    <img id="preview-img-3" src="" alt="صورة المنتج 3" class="preview-image">
+                                    <img id="preview-img-4" src="" alt="صورة المنتج 4" class="preview-image">
+                                    <img id="preview-img-5" src="" alt="صورة المنتج 5" class="preview-image">
+                                </div>
+                                <div class="image-indicators">
+                                    <span class="indicator active" data-image="1"></span>
+                                    <span class="indicator" data-image="2"></span>
+                                    <span class="indicator" data-image="3"></span>
+                                    <span class="indicator" data-image="4"></span>
+                                    <span class="indicator" data-image="5"></span>
+                                </div>
+                            </div>
+                            <div class="preview-content">
+                                <div class="input-group">
+                                    <label for="product-name" class="modern-label">اسم المنتج</label>
+                                    <input type="text" id="product-name" class="modern-input" placeholder="اسم المنتج" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="product-description" class="modern-label">وصف المنتج</label>
+                                    <textarea id="product-description" class="modern-input" placeholder="وصف المنتج" rows="3" required></textarea>
+                                </div>
+                                <button id="add-product-btn" class="modern-btn success">
+                                    <i class="fas fa-save"></i>
+                                    حفظ المنتج
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products List Section -->
+        <div id="products-list" class="content-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>المنتجات المحفوظة</h2>
+                    <p>إدارة وتصفية المنتجات المضافة مع إمكانية التحكم في حالة الموافقة</p>
+                </div>
+                
+                <div class="filter-section-modern">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">
+                            جميع المنتجات
+                        </button>
+                        <button class="filter-tab" data-filter="approved">
+                            معتمدة
+                        </button>
+                        <button class="filter-tab" data-filter="pending">
+                            في الانتظار
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="products-grid" class="modern-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Seasonal Products Section -->
+        <div id="seasonal-products" class="content-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>المنتجات الموسمية</h2>
+                    <p>تنظيم المنتجات حسب المواسم والمناسبات الخاصة</p>
+                </div>
+                
+                <div class="season-controls-modern">
+                    <div class="season-selector">
+                        <select id="season-select" class="modern-select">
+                            <option value="all">جميع المواسم</option>
+                            <option value="ramadan">رمضان</option>
+                            <option value="national-day">اليوم الوطني</option>
+                            <option value="new-year">السنة الجديدة</option>
+                        </select>
+                        <button id="add-season-btn" class="modern-btn secondary">
+                            <i class="fas fa-plus"></i>
+                            إضافة موسم جديد
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="seasonal-products-grid" class="modern-grid">
+                    <!-- Seasonal products will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="season-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة موسم جديد</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="season-name">اسم الموسم</label>
+                    <input type="text" id="season-name" placeholder="مثال: رمضان 2024">
+                </div>
+                <div class="form-group">
+                    <label for="season-date">تاريخ الموسم</label>
+                    <input type="date" id="season-date">
+                </div>
+                <div class="form-group">
+                    <label for="season-tag">وسم الموسم</label>
+                    <input type="text" id="season-tag" placeholder="مثال: #رمضان">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
